@@ -250,9 +250,11 @@ const Crush=TOOLS.crush=(()=>{const SR=window.SpeechRecognition||window.webkitSp
     p.remove();const ball=document.createElement('div');ball.className='ball';st.appendChild(ball);ball.animate([{transform:'scale(.6)'},{transform:'scale(1.1)'},{transform:'scale(1)'}],{duration:300});
     comment('crush',.5);const m=document.createElement('div');m.className='stageMsg';m.textContent=t('whereTo');st.appendChild(m);
     const d=document.createElement('div');d.className='dest';d.innerHTML=[['trash','🗑️','dTrash'],['shred','📄','dShred'],['rocket','🚀','dRocket'],['goat','🐐','dGoat']].map(([k,e,l])=>`<button class="btn" data-d="${k}">${e} ${t(l)}</button>`).join('');st.appendChild(d);
-    d.querySelectorAll('button').forEach(b=>b.onclick=()=>{d.remove();m.remove();destroy(b.dataset.d,ball,st)})}
+    d.querySelectorAll('button').forEach(b=>b.onclick=()=>{d.remove();m.remove();destroy(b.dataset.d,ball,st)});
+    if(typeof ULT!=='undefined')ULT.addButton(d,()=>{d.remove();m.remove();destroy('ultimate',ball,st)})}
   async function destroy(kind,ball,st){poke();const W=st.clientWidth,H=st.clientHeight,bx=W/2,by=H*.4;
-    if(kind==='trash'){const bin=prop(st,'🗑️',W*.78-40,H*.72-40,80);const dx=W*.78-bx,dy=H*.72-by;const kf=[];for(let i=0;i<=14;i++){const q=i/14;kf.push({transform:`translate(${dx*q}px,${dy*q-200*4*q*(1-q)}px) rotate(${q*720}deg) scale(${1-q*.55})`})}
+    if(kind==='ultimate')await ULT.run(ball,st);
+    else if(kind==='trash'){const bin=prop(st,'🗑️',W*.78-40,H*.72-40,80);const dx=W*.78-bx,dy=H*.72-by;const kf=[];for(let i=0;i<=14;i++){const q=i/14;kf.push({transform:`translate(${dx*q}px,${dy*q-200*4*q*(1-q)}px) rotate(${q*720}deg) scale(${1-q*.55})`})}
       SFX.whoosh();await ball.animate(kf,{duration:900,easing:'linear',fill:'forwards'}).finished;ball.remove();SFX.thud();buzz(60);await bin.animate([{transform:'rotate(0)'},{transform:'rotate(-14deg)'},{transform:'rotate(12deg)'},{transform:'rotate(0)'}],{duration:500}).finished}
     else if(kind==='shred'){const sh=document.createElement('div');sh.className='shredder';sh.style.top=H*.62+'px';st.appendChild(sh);await sh.animate([{transform:'translateY(200px)'},{transform:'translateY(0)'}],{duration:400,easing:'ease-out'}).finished;
       await ball.animate([{transform:'translate(0,0)'},{transform:`translate(0,${H*.62-by-10}px) scale(.9)`}],{duration:500,easing:'ease-in',fill:'forwards'}).finished;
