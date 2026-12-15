@@ -37,7 +37,7 @@ function applyI18n(){
   if(cur==='history')renderHist();
   renderFamily();
 }
-/* ---------- PaKu family: Honicorn works alone; this screen only shows the other family apps ---------- */
+/* ---------- MaZuZo family: Honicorn works alone; this screen only shows the other family apps ---------- */
 function renderFamily(){const F=window.PaKuFamily,b=$('#famBtn');if(!F){if(b)b.closest('button').hidden=true;return}
   const l=S.lang,e=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   if(b)b.textContent=F.t('fam_title',l);$('#famTitle').textContent=F.t('fam_title',l);$('#famD').textContent=F.t('fam_d',l);
